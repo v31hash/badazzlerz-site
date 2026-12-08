@@ -1,9 +1,9 @@
 ---
 deployment:
   tasks:
-    # Change CPANEL_USER to your cPanel username, and check the path matches
-    # the subdomain's Document Root (cPanel > Domains > badazzlerz.venture31.com).
-    - export DEPLOYPATH=/home/CPANEL_USER/badazzlerz.venture31.com/
+    # cPanel clones this repo to /home/venture3/repositories/badazzlerz-site,
+    # then these tasks copy the site files into the subdomain's document root.
+    - export DEPLOYPATH=/home/venture3/badazzlerz.venture31.com/
     - /bin/cp index.html $DEPLOYPATH
     - /bin/cp .htaccess $DEPLOYPATH
     - /bin/cp -R css $DEPLOYPATH
