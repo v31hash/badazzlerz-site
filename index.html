@@ -90,6 +90,7 @@
           <h3>Classic Cup</h3>
           <span class="price-lg">AED 15</span>
         </div>
+        <span class="stock low">Only 5 left</span>
         <p class="label">Includes</p>
         <ul class="includes">
           <li>Mini Vaseline</li>
@@ -106,6 +107,7 @@
           <h3>Deluxe Cup</h3>
           <span class="price-lg">AED 20</span>
         </div>
+        <span class="stock low">Only 5 left</span>
         <p class="label">Includes</p>
         <ul class="includes">
           <li>Mini Vaseline</li>
@@ -140,14 +142,14 @@
       <article class="product-card">
         <img class="pos-top" src="images/clickers.jpg" alt="Rhinestone keyboard clicker keychains in blue and purple" loading="lazy">
         <div class="product-info">
-          <h3>Keyboard Clicker</h3>
+          <div><h3>Keyboard Clicker</h3><span class="stock">10 available</span></div>
           <span class="price-pill">AED 10</span>
         </div>
       </article>
       <article class="product-card">
         <img class="pos-top" src="images/keychains.jpg" alt="Beaded handmade keychains with bows and butterflies" loading="lazy">
         <div class="product-info">
-          <h3>Handmade Keychain</h3>
+          <div><h3>Handmade Keychain</h3><span class="stock">9 available</span></div>
           <span class="price-pill">AED 3</span>
         </div>
       </article>
@@ -164,15 +166,15 @@
       <div class="row">
         <article class="diy-card">
           <img src="images/mirror.jpg" alt="Plain mirror before and bedazzled mirror after" loading="lazy">
-          <div class="product-info"><h3>Mirror Cover</h3><span class="price">AED 8</span></div>
+          <div class="product-info"><div><h3>Mirror Cover</h3><span class="stock low">Only 5 left</span></div><span class="price">AED 8</span></div>
         </article>
         <article class="diy-card">
           <img src="images/gloss.jpg" alt="Lip gloss before and after bedazzling" loading="lazy">
-          <div class="product-info"><h3>Lip Gloss</h3><span class="price">AED 7</span></div>
+          <div class="product-info"><div><h3>Lip Gloss</h3><span class="stock low">Only 5 left</span></div><span class="price">AED 7</span></div>
         </article>
         <article class="diy-card">
           <img src="images/sharpener.jpg" alt="Pencil sharpener before and after bedazzling" loading="lazy">
-          <div class="product-info"><h3>Pencil Sharpener</h3><span class="price">AED 6</span></div>
+          <div class="product-info"><div><h3>Pencil Sharpener</h3><span class="stock">9 available</span></div><span class="price">AED 6</span></div>
         </article>
       </div>
       <div class="kit">
@@ -195,7 +197,7 @@
       <article class="product-card short">
         <img src="images/claw.jpg" alt="White claw clip" loading="lazy">
         <div class="product-info">
-          <h3>Claw Clip</h3>
+          <div><h3>Claw Clip</h3><span class="stock">10 available</span></div>
           <span class="price-pill">AED 5</span>
         </div>
       </article>
@@ -204,7 +206,7 @@
         <div class="product-info">
           <div>
             <h3>Sticker Collection</h3>
-            <p>Choose any 5 stickers</p>
+            <p>Choose any 5 stickers</p><span class="stock">9 packs available</span>
           </div>
           <span class="price-pill">5 for AED 2</span>
         </div>
@@ -216,69 +218,70 @@
   <section id="order" class="order container">
     <div class="order-box">
       <h2>Ready to sparkle?</h2>
-      <p>Pick your items below, then tap the button. Your email app opens with the order filled in, ready to send.</p>
+      <p>Tick the items you want, then tap the button. Your email app opens with the order filled in, ready to send.</p>
+      <p class="order-note"><strong>One of each item per order</strong> (stickers: one pack of 5). This form doesn't guarantee availability, so get it while it lasts!</p>
 
       <form id="order-form" class="order-form" novalidate>
         <fieldset>
           <legend>Cups</legend>
           <div class="order-item" data-name="Classic Cup" data-price="15" id="item-classic-cup">
-            <label for="q-classic">Classic Cup <span class="unit">AED 15</span></label>
+            <label for="q-classic">Classic Cup <span class="unit">AED 15 · <span class="low-text">Only 5 left</span></span></label>
             <select id="c-classic" aria-label="Classic Cup colour"><option>Blue</option><option>Purple</option></select>
-            <input id="q-classic" type="number" min="0" max="20" value="0" inputmode="numeric">
+            <span class="pick"><input id="q-classic" type="checkbox" aria-label="Add to order"><span aria-hidden="true">Add</span></span>
           </div>
           <div class="order-item" data-name="Deluxe Cup" data-price="20" id="item-deluxe-cup">
-            <label for="q-deluxe">Deluxe Cup <span class="unit">AED 20</span></label>
+            <label for="q-deluxe">Deluxe Cup <span class="unit">AED 20 · <span class="low-text">Only 5 left</span></span></label>
             <select id="c-deluxe" aria-label="Deluxe Cup colour"><option>Blue</option><option selected>Purple</option></select>
-            <input id="q-deluxe" type="number" min="0" max="20" value="0" inputmode="numeric">
+            <span class="pick"><input id="q-deluxe" type="checkbox" aria-label="Add to order"><span aria-hidden="true">Add</span></span>
           </div>
         </fieldset>
 
         <fieldset>
           <legend>Charms</legend>
           <div class="order-item" data-name="Keyboard Clicker" data-price="10">
-            <label for="q-clicker">Keyboard Clicker <span class="unit">AED 10</span></label>
+            <label for="q-clicker">Keyboard Clicker <span class="unit">AED 10 · 10 available</span></label>
             <select id="c-clicker" aria-label="Keyboard Clicker colour"><option>Blue</option><option>Purple</option></select>
-            <input id="q-clicker" type="number" min="0" max="20" value="0" inputmode="numeric">
+            <span class="pick"><input id="q-clicker" type="checkbox" aria-label="Add to order"><span aria-hidden="true">Add</span></span>
           </div>
           <div class="order-item" data-name="Handmade Keychain" data-price="3">
-            <label for="q-keychain">Handmade Keychain <span class="unit">AED 3</span></label>
+            <label for="q-keychain">Handmade Keychain <span class="unit">AED 3 · 9 available</span></label>
             <select id="c-keychain" aria-label="Handmade Keychain colour"><option>Blue</option><option>Purple</option></select>
-            <input id="q-keychain" type="number" min="0" max="20" value="0" inputmode="numeric">
+            <span class="pick"><input id="q-keychain" type="checkbox" aria-label="Add to order"><span aria-hidden="true">Add</span></span>
           </div>
         </fieldset>
 
         <fieldset>
           <legend>DIY Bedazzle Kits</legend>
           <div class="order-item" data-name="DIY Mirror Cover" data-price="8">
-            <label for="q-mirror">Mirror Cover <span class="unit">AED 8</span></label>
-            <input id="q-mirror" type="number" min="0" max="20" value="0" inputmode="numeric">
+            <label for="q-mirror">Mirror Cover <span class="unit">AED 8 · <span class="low-text">Only 5 left</span></span></label>
+            <span class="pick"><input id="q-mirror" type="checkbox" aria-label="Add to order"><span aria-hidden="true">Add</span></span>
           </div>
           <div class="order-item" data-name="DIY Lip Gloss" data-price="7">
-            <label for="q-gloss">Lip Gloss <span class="unit">AED 7</span></label>
-            <input id="q-gloss" type="number" min="0" max="20" value="0" inputmode="numeric">
+            <label for="q-gloss">Lip Gloss <span class="unit">AED 7 · <span class="low-text">Only 5 left</span></span></label>
+            <span class="pick"><input id="q-gloss" type="checkbox" aria-label="Add to order"><span aria-hidden="true">Add</span></span>
           </div>
           <div class="order-item" data-name="DIY Pencil Sharpener" data-price="6">
-            <label for="q-sharpener">Pencil Sharpener <span class="unit">AED 6</span></label>
-            <input id="q-sharpener" type="number" min="0" max="20" value="0" inputmode="numeric">
+            <label for="q-sharpener">Pencil Sharpener <span class="unit">AED 6 · 9 available</span></label>
+            <span class="pick"><input id="q-sharpener" type="checkbox" aria-label="Add to order"><span aria-hidden="true">Add</span></span>
           </div>
         </fieldset>
 
         <fieldset>
           <legend>Accessories &amp; Stickers</legend>
           <div class="order-item" data-name="Claw Clip" data-price="5">
-            <label for="q-claw">Claw Clip <span class="unit">AED 5</span></label>
-            <input id="q-claw" type="number" min="0" max="20" value="0" inputmode="numeric">
+            <label for="q-claw">Claw Clip <span class="unit">AED 5 · 10 available</span></label>
+            <span class="pick"><input id="q-claw" type="checkbox" aria-label="Add to order"><span aria-hidden="true">Add</span></span>
           </div>
           <div class="order-item" data-name="Sticker pack (any 5)" data-price="2">
-            <label for="q-stickers">Sticker pack, any 5 <span class="unit">AED 2 per pack</span></label>
-            <input id="q-stickers" type="number" min="0" max="20" value="0" inputmode="numeric">
+            <label for="q-stickers">Sticker pack, any 5 <span class="unit">AED 2 per pack · 9 packs available</span></label>
+            <span class="pick"><input id="q-stickers" type="checkbox" aria-label="Add to order"><span aria-hidden="true">Add</span></span>
           </div>
         </fieldset>
 
         <fieldset class="order-details">
           <legend>Your details</legend>
-          <label for="o-name">Name</label>
-          <input id="o-name" type="text" autocomplete="name">
+          <label for="o-name">Your name <span class="req">(required)</span></label>
+          <input id="o-name" type="text" autocomplete="name" required>
           <label for="o-notes">Notes (sticker choices, anything else)</label>
           <textarea id="o-notes" rows="3"></textarea>
         </fieldset>
@@ -287,7 +290,7 @@
           <span>Total</span>
           <strong id="o-total">AED 0</strong>
         </div>
-        <p id="o-error" class="order-error" role="alert" hidden>Add at least one item to your order.</p>
+        <p id="o-error" class="order-error" role="alert" hidden></p>
         <button type="submit" class="btn btn-primary">Email my order</button>
       </form>
 

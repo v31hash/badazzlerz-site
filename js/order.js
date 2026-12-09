@@ -8,9 +8,9 @@
   var totalEl = document.getElementById('o-total');
   var errorEl = document.getElementById('o-error');
 
+  // One of each item per order: each row is a checkbox.
   function qtyOf(item) {
-    var n = parseInt(item.querySelector('input[type=number]').value, 10);
-    return isNaN(n) || n < 0 ? 0 : Math.min(n, 20);
+    return item.querySelector('input[type=checkbox]').checked ? 1 : 0;
   }
 
   function update() {
@@ -21,9 +21,11 @@
       item.classList.toggle('is-picked', q > 0);
     });
     totalEl.textContent = 'AED ' + total;
-    if (total > 0) errorEl.hidden = true;
+    errorEl.hidden = true;
     return total;
   }
+
+  function showError(msg) { errorEl.textContent = msg; errorEl.hidden = false; }
 
   form.addEventListener('input', update);
   form.addEventListener('change', update);
@@ -31,7 +33,9 @@
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var total = update();
-    if (total === 0) { errorEl.hidden = false; return; }
+    var nameInput = document.getElementById('o-name');
+    if (total === 0) { showError('Add at least one item to your order.'); return; }
+    if (!nameInput.value.trim()) { showError('Please add your name so we know who the order is from.'); nameInput.focus(); return; }
 
     var lines = [];
     items.forEach(function (item) {
@@ -39,7 +43,7 @@
       if (!q) return;
       var colour = item.querySelector('select');
       var price = Number(item.dataset.price);
-      lines.push('- ' + q + ' x ' + item.dataset.name +
+      lines.push('- ' + item.dataset.name +
         (colour ? ' (' + colour.value + ')' : '') +
         ' - AED ' + (q * price));
     });
@@ -47,11 +51,11 @@
     var name = document.getElementById('o-name').value.trim();
     var notes = document.getElementById('o-notes').value.trim();
 
-    var body = 'Hi Ameena & Haniya,\n\nI would like to order:\n\n' +
+    var body = 'Hi Ameena & Haniya,\n\nMy name is ' + name + ' and I would like to order:\n\n' +
       lines.join('\n') +
       '\n\nTotal: AED ' + total +
       (notes ? '\n\nNotes: ' + notes : '') +
-      '\n\nThanks,\n' + (name || '');
+      '\n\nI understand this order depends on availability.\n\nThanks,\n' + name;
 
     var subject = 'Badazzlerz order' + (name ? ' - ' + name : '');
     window.location.href = 'mailto:' + EMAIL +
@@ -63,7 +67,7 @@
   document.querySelectorAll('[data-add]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var input = document.getElementById(btn.dataset.add);
-      if (input && qtyOf(input.closest('.order-item')) === 0) input.value = 1;
+      if (input) input.checked = true;
       update();
     });
   });

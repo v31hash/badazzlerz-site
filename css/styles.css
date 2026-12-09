@@ -120,7 +120,17 @@ h1, h2, h3, p, ul { margin: 0; }
 .order-item label { flex: 1 1 auto; font-size: 17px; font-weight: 500; color: var(--ink); }
 .order-item .unit { display: block; font-size: 14px; font-weight: 400; color: var(--ink-soft); }
 .order-form input, .order-form select, .order-form textarea { font: inherit; font-size: 16px; color: var(--ink); border: 2px solid var(--lilac); border-radius: 12px; background: var(--white); padding: 10px 12px; min-height: 44px; }
-.order-item input[type=number] { width: 72px; text-align: center; }
+.pick { position: relative; display: inline-flex; }
+.pick input { position: absolute; inset: 0; opacity: 0; cursor: pointer; margin: 0; min-height: 0; }
+.pick span { display: inline-flex; align-items: center; justify-content: center; min-width: 76px; min-height: 44px; padding: 0 16px; border: 2px solid var(--lilac); border-radius: 999px; background: var(--white); color: var(--deep); font-weight: 600; font-size: 16px; transition: all .15s ease; }
+.pick input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--white); }
+.pick input:checked + span::before { content: "✓ "; white-space: pre; }
+.pick input:focus-visible + span { outline: 3px solid #DDD0FB; outline-offset: 2px; }
+.order-note { font-size: 16px !important; background: #FFF6E5; color: #7A4B00 !important; border-radius: 14px; padding: 12px 16px; text-align: left; }
+.req { font-weight: 400; color: var(--ink-soft); font-size: 13px; }
+.low-text { color: #A3134B; font-weight: 600; }
+.stock { display: inline-block; font-size: 14px; font-weight: 500; color: #7A4B00; background: #FFF6E5; padding: 3px 10px; border-radius: 999px; margin-top: 6px; align-self: flex-start; }
+.stock.low { background: #FDE7EF; color: #A3134B; font-weight: 600; }
 .order-details label { font-size: 15px; font-weight: 500; color: var(--ink-soft); margin-top: 4px; }
 .order-details input, .order-details textarea { width: 100%; resize: vertical; }
 .order-form input:focus, .order-form select:focus, .order-form textarea:focus { outline: 3px solid #DDD0FB; border-color: var(--accent); }
